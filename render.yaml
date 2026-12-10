@@ -1,0 +1,12 @@
+# إعدادات النشر على Render (Blueprint)
+# الرابط الذي ينشئ الخدمة بضغطة واحدة:
+# https://render.com/deploy?repo=https://github.com/mohamedarafa-dev/three-tier-js-project
+services:
+  - type: web
+    name: three-tier-js-project
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/tasks
