@@ -1,0 +1,12 @@
+{
+  "name": "three-tier-js-project",
+  "version": "1.0.0",
+  "description": "الهيكلة ثلاثية الطبقات وآليات الاتصال في تطبيقات الويب — نظام إدارة مهام",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

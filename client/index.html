@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الهيكلة ثلاثية الطبقات وآليات الاتصال في تطبيقات الويب</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div>
+      <h1>الهيكلة ثلاثية الطبقات وآليات الاتصال في تطبيقات الويب</h1>
+      <p class="subtitle">نظام إدارة المهام — مشروع جماعي</p>
+      <p>طبقة العرض (Client) تتواصل مع طبقة المنطق (Node.js) وطبقة البيانات (tasks.json) عبر Fetch وJSON</p>
+    </div>
+    <div class="stats" id="statsBar">
+      <span>الكل: <strong id="totalCount">0</strong></span>
+      <span>المنجز: <strong id="completedCount">0</strong></span>
+      <span>المتبقي: <strong id="remainingCount">0</strong></span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- العمود الأول: طبقة العرض التفاعلية -->
+    <section class="panel">
+      <h2>1. واجهة المستخدم (Presentation Layer)</h2>
+
+      <form id="taskForm" class="task-form">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="اكتب مهمة جديدة (حرفان على الأقل)..."
+          autocomplete="off"
+        />
+        <button type="submit">إضافة مهمة</button>
+      </form>
+
+      <p id="feedbackMsg" class="feedback" role="status"></p>
+
+      <ul id="tasksList" class="tasks-list"></ul>
+    </section>
+
+    <!-- العمود الثاني: مراقبة آليات الاتصال الحية -->
+    <section class="panel monitor-panel">
+      <div class="monitor-header">
+        <h2>2. سجل الاتصال الحي (Request / Response)</h2>
+        <button type="button" id="clearLogsBtn" class="secondary-btn">مسح السجل</button>
+      </div>
+      <p class="monitor-hint">
+        يوضّح كل عملية إرسال واستقبال بين المتصفح والخادم لتسهيل شرح آلية الاتصال أثناء المناقشة.
+      </p>
+      <div id="networkLog" class="network-log"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
